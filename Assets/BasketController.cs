@@ -4,10 +4,31 @@ using UnityEngine;
 
 public class BasketController : MonoBehaviour
 {
+    public AudioClip appleSE;
+    public AudioClip bombSE;
+    AudioSource aud;
+
     // Start is called before the first frame update
     void Start()
     {
         Application.targetFrameRate = 60;
+        this.aud = GetComponent<AudioSource>();
+    }
+
+    // other:ぶつかったもの
+    void OnTriggerEnter(Collider other)
+    {
+        // 教科書のは古いやり方
+        if (other.CompareTag("Apple"))
+        {
+            aud.PlayOneShot(this.appleSE);
+        }
+        else
+        {
+            aud.PlayOneShot(this.bombSE);
+        }
+        Debug.Log("キャッチ！");
+        Destroy(other.gameObject);
     }
 
     // Update is called once per frame
