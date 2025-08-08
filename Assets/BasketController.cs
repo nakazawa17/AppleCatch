@@ -7,12 +7,14 @@ public class BasketController : MonoBehaviour
     public AudioClip appleSE;
     public AudioClip bombSE;
     AudioSource aud;
+    GameObject director;
 
     // Start is called before the first frame update
     void Start()
     {
         Application.targetFrameRate = 60;
         this.aud = GetComponent<AudioSource>();
+        director = GameObject.Find("GameDirector");
     }
 
     // other:ぶつかったもの
@@ -22,10 +24,12 @@ public class BasketController : MonoBehaviour
         if (other.CompareTag("Apple"))
         {
             aud.PlayOneShot(this.appleSE);
+            director.GetComponent<GameDirector>().GetApple();
         }
         else
         {
             aud.PlayOneShot(this.bombSE);
+            director.GetComponent<GameDirector>().GetBomb();
         }
         Debug.Log("キャッチ！");
         Destroy(other.gameObject);
